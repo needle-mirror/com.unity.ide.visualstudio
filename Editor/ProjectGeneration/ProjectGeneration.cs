@@ -290,7 +290,14 @@ namespace Microsoft.Unity.VisualStudio.Editor
 
 		private ResponseFileData[] ParseResponseFileData(Assembly assembly)
 		{
+#if UNITY_7000_0_A23_OR_NEWER
+			var systemReferenceDirectories = assembly.compiledAssemblyReferences
+				.Select(Path.GetDirectoryName)
+				.Distinct()
+				.ToArray();
+#else
 			var systemReferenceDirectories = CompilationPipeline.GetSystemAssemblyDirectories(assembly.compilerOptions.ApiCompatibilityLevel);
+#endif
 
 			Dictionary<string, ResponseFileData> responseFilesData = assembly.compilerOptions.ResponseFiles.ToDictionary(x => x, x => m_AssemblyNameProvider.ParseResponseFile(
 				x,

@@ -17,6 +17,11 @@
             "name": "Unity",
             "expression": "7000.0.0a6",
             "define": "LIFECYCLE_APIS_AVAILABLE"
+        },
+        {
+            "name": "Unity",
+            "expression": "7000.0.0a23",
+            "define": "UNITY_7000_0_A23_OR_NEWER"
         }
     ],
     "noEngineReferences": false

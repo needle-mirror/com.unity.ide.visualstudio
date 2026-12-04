@@ -41,9 +41,17 @@ namespace Microsoft.Unity.VisualStudio.Editor
 		public static bool IsInSafeMode => _lazyIsInSafeMode.Value;
 
 #if !UNITY_MSBUILD_ENABLED
+		// C# version that "latest" resolves to with the compiler Unity ships for .NET 10
+		private static readonly Version _latestLanguageVersion = new Version(14, 0);
+
 		public static Version LatestLanguageVersionSupported(Assembly assembly)
 		{
-			if (assembly?.compilerOptions != null && Version.TryParse(assembly.compilerOptions.LanguageVersion, out var result))
+			var languageVersion = assembly?.compilerOptions?.LanguageVersion;
+
+			if (string.Equals(languageVersion, "latest", StringComparison.OrdinalIgnoreCase))
+				return _latestLanguageVersion;
+
+			if (Version.TryParse(languageVersion, out var result))
 				return result;
 
 			// if parsing fails, we know at least we have support for 8.0

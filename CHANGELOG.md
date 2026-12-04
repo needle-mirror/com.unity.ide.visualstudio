@@ -1,5 +1,11 @@
 # Code Editor Package for Visual Studio
 
+## [2.0.30] - 2026-12-04
+
+Project generation:
+
+- Fix obsolete API warnings for `CompilationPipeline.GetAssemblies` and `CompilationPipeline.GetSystemAssemblyDirectories` on Unity 7 by using `CompilationPipeline.GetProjects` instead.
+
 ## [2.0.29] - 2026-10-09
 
 Integration:
