@@ -24,6 +24,10 @@ namespace Microsoft.Unity.VisualStudio.Editor
 		{
 		}
 
+		public SdkStyleProjectGeneration(string tempDirectory, IAssemblyNameProvider assemblyNameProvider, IFileIO fileIoProvider, IGUIDGenerator guidGenerator) : base(tempDirectory, assemblyNameProvider, fileIoProvider, guidGenerator)
+		{
+		}
+
 		internal static readonly string[] SupportedCapabilities = new string[]
 		{
 			"Unity",                               // Allows to load the VSTU package and activate Unity specific features
@@ -87,6 +91,8 @@ namespace Microsoft.Unity.VisualStudio.Editor
 			headerBuilder.Append(@"    <NoStdLib>true</NoStdLib>").Append(k_WindowsNewline);
 			headerBuilder.Append(@"    <NoConfig>true</NoConfig>").Append(k_WindowsNewline);
 			headerBuilder.Append(@"    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>").Append(k_WindowsNewline);
+			// Unity passes its own framework symbols in DefineConstants; the SDK's would come from the placeholder TargetFramework above.
+			headerBuilder.Append(@"    <DisableImplicitFrameworkDefines>true</DisableImplicitFrameworkDefines>").Append(k_WindowsNewline);
 			headerBuilder.Append(@"    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>").Append(k_WindowsNewline);
 			headerBuilder.Append(@"  </PropertyGroup>").Append(k_WindowsNewline);
 

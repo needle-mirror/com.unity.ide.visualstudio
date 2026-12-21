@@ -1,5 +1,11 @@
 # Code Editor Package for Visual Studio
 
+## [2.0.31] - 2026-12-21
+
+Project generation:
+
+- Disable implicit framework defines in SDK-style projects, so `#if` blocks evaluate the same in the IDE as in Unity.
+
 ## [2.0.30] - 2026-12-04
 
 Project generation:
